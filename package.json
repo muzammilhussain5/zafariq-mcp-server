@@ -1,0 +1,33 @@
+{
+  "name": "zafariq-mcp-server",
+  "version": "1.0.0",
+  "description": "Model Context Protocol (MCP) server for ZafarIQ B2B Domain, Tech Stack, Ad Pixels, MX Emails & DMARC Enrichment (powered by Apify).",
+  "type": "module",
+  "main": "index.js",
+  "bin": {
+    "zafariq-mcp-server": "./index.js"
+  },
+  "scripts": {
+    "build": "node --check index.js",
+    "start": "node index.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "apify",
+    "zafariq",
+    "b2b",
+    "lead-enrichment",
+    "dmarc",
+    "tech-stack"
+  ],
+  "author": "Muzammil Hussain",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "zod": "^3.24.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
