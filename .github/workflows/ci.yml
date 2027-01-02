@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install --omit=dev --no-audit --no-fund
+
+      - name: Syntax check
+        run: npm run build
+
+      - name: Verify MCP tools handshake
+        run: |
+          node -e '
+          import { spawn } from "node:child_process";
+          const child = spawn("node", ["index.js"], { stdio: ["pipe", "pipe", "pipe"] });
+          let out = "";
+          child.stdout.on("data", (d) => {
+            out += d.toString();
+            if (out.includes("\"id\":2")) {
+              if (!out.includes("enrich_domain") || !out.includes("enrich_domains_bulk")) {
+                console.error("Missing expected tools in:", out);
+                process.exit(1);
+              }
+              console.log("MCP handshake & tools verified cleanly.");
+              child.kill();
+              process.exit(0);
+            }
+          });
+          child.stdin.write(JSON.stringify({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2024-11-05", capabilities: {}, clientInfo: { name: "ci", version: "1.0.0" } } }) + "\n");
+          setTimeout(() => {
+            child.stdin.write(JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }) + "\n");
+            child.stdin.write(JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/list" }) + "\n");
+          }, 300);
+          setTimeout(() => { console.error("Timeout waiting for MCP response"); child.kill(); process.exit(1); }, 8000);
+          ' --input-type=module
