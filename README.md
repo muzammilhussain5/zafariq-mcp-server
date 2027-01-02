@@ -1,5 +1,7 @@
 # ZafarIQ MCP Server
 
+[![ZafarIQ B2B Domain & DMARC Enricher MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/muzammilhussain5/zafariq-mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/muzammilhussain5/zafariq-mcp-server)
+
 Model Context Protocol (MCP) server for **[ZafarIQ B2B Domain & Email Enricher](https://apify.com/muzammilhussain5/b2b-domain-lead-enricher)** on Apify.
 
 Give Claude, Cursor, VS Code, or any MCP-compatible AI agent real-time and bulk B2B domain intelligence:
@@ -11,6 +13,14 @@ Give Claude, Cursor, VS Code, or any MCP-compatible AI agent real-time and bulk 
 - **JSON-LD & `/llms.txt` readiness score**, **Lead Score (0–100)**, **opportunity tags**, and **signal-based cold email hooks**
 
 **Pricing:** `$2.90 / 1,000` live domains (from `$2.00 / 1,000` on Apify Business). Dead, parked, or unreachable domains cost **$0**. Free Apify accounts include pre-filled demo domains + up to **25 custom domains lifetime**.
+
+---
+
+## Try Online on Glama
+
+Browse the available tools, review the Glama quality score (Grade **A**), and inspect schemas directly on **[Glama — ZafarIQ B2B Domain & DMARC Enricher](https://glama.ai/mcp/servers/muzammilhussain5/zafariq-mcp-server)**, or test tool calls interactively in your browser using the **[Glama MCP Inspector](https://glama.ai/mcp/inspector)**.
+
+[![ZafarIQ B2B Domain & DMARC Enricher MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/muzammilhussain5/zafariq-mcp-server/badges/card.svg)](https://glama.ai/mcp/servers/muzammilhussain5/zafariq-mcp-server)
 
 ---
 
@@ -62,6 +72,7 @@ Give Claude, Cursor, VS Code, or any MCP-compatible AI agent real-time and bulk 
 
 ## Links
 
+- **Glama Listing & Inspector:** https://glama.ai/mcp/servers/muzammilhussain5/zafariq-mcp-server
 - **Apify Actor:** https://apify.com/muzammilhussain5/b2b-domain-lead-enricher
 - **n8n Templates & Postman Kit:** https://github.com/muzammilhussain5/zafariq-n8n-b2b-enrichment
 - **Live n8n.io Template (#23955):** https://n8n.io/workflows/23955-enrich-and-score-b2b-domains-for-crm-outreach-with-apify-zafariq/
