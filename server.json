@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.muzammilhussain5/zafariq-mcp-server",
+  "title": "ZafarIQ B2B Domain & DMARC Enricher",
+  "description": "B2B domain enrichment: tech stack, DNS SaaS, ad pixels, MX emails, DMARC, SEO & lead scoring.",
+  "repository": {
+    "url": "https://github.com/muzammilhussain5/zafariq-mcp-server",
+    "source": "github"
+  },
+  "websiteUrl": "https://apify.com/muzammilhussain5/b2b-domain-lead-enricher",
+  "version": "1.0.1",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?actors=muzammilhussain5/b2b-domain-lead-enricher",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer token using your Apify Personal API Token",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
