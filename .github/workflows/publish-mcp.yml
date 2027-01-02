@@ -35,7 +35,7 @@ jobs:
             --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
             --certificate-identity-regexp "^https://github.com/modelcontextprotocol/registry/" \
             "$archive"
-          tar xz "$archive" mcp-publisher
+          tar xzf "$archive" mcp-publisher
           chmod +x mcp-publisher
 
       - name: Validate server.json
