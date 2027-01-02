@@ -8,16 +8,17 @@ const APIFY_SYNC_URL = `https://api.apify.com/v2/acts/${APIFY_ACTOR_ID}/run-sync
 const STANDBY_BASE_URL = 'https://muzammilhussain5--b2b-domain-lead-enricher.apify.actor';
 
 function getToken() {
-  const token = process.env.APIFY_API_TOKEN || process.env.APIFY_TOKEN;
+  const raw = process.env.APIFY_API_TOKEN || process.env.APIFY_TOKEN || '';
+  const token = raw.trim().replace(/^["']|["']$/g, '').replace(/^Bearer\s+/i, '').trim();
   if (!token) {
-    throw new Error('Missing APIFY_API_TOKEN environment variable. Get yours from Apify Console -> Settings -> API & Integrations.');
+    throw new Error('Missing APIFY_API_TOKEN environment variable. Paste only your raw Apify Personal API Token from Apify Console -> Settings -> API & Integrations.');
   }
   return token;
 }
 
 const server = new McpServer({
   name: 'zafariq-mcp-server',
-  version: '1.0.0',
+  version: '1.0.1',
 });
 
 server.tool(
